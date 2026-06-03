@@ -4,9 +4,9 @@
 #include <ctime>
 #include <iomanip>
 #include <sstream>
-#include <csstring>
+#include <cstring>
 
-using namespace std:
+using namespace std;
 
 //Declaración de constantes
 cons int MAX_CARRILES =3;
@@ -33,7 +33,7 @@ struct RegistroMovimiento{
 
 //NUESTRAS VARIABLES GLOBALE
 //cada carril actuara como una pila
-Vehiculo cariiles[MAX_CARRILES][MAX_PROFUNDIDAD];
+Vehiculo carriles[MAX_CARRILES][MAX_PROFUNDIDAD];
 int tope[MAX_CARRILES];    //Esto es apra asber el numero carriles hay en cada carril
 
 //para la cola de espera
@@ -47,7 +47,7 @@ double tasaHora = 10.0; //Q por H
 //FUNCIONES
 string tiempoAString(time_t t){
   char buf[50];
-  struct tm* info = localime(&t);
+  struct tm* info = localtime(&t);
   strftime(buf, sizeof(buf),"%d/%m/%Y %H:%M:%S", info);
   return string(buf);
   }
@@ -66,7 +66,7 @@ void mostrarTiempo(long segundos) {
 }
 //Calculo del precio el tiempo esta en H 
 double calcularPrecio(long segundos){
- doubke horas = (double)segundos / 3600.0;
+ double horas = (double)segundos / 3600.0;
   //redondeo
   int horasFraccion = (int)horas;
   if(horas > horasFraccion) horasFraccion++;
@@ -281,7 +281,7 @@ ofstream fh("historial.bin", ios::binary | ios::app);
     }
 
 //PARA EL TICKET DE SALIDA
-out << "\n  **** TICKET DE SALIDA **** \n";
+cout << "\n  **** TICKET DE SALIDA **** \n";
     cout << "  Placa  : " << v.placa   << "\n";
     cout << "  Marca  : " << v.marca   << "\n";
     cout << "  Modelo : " << v.modelo  << "\n";
